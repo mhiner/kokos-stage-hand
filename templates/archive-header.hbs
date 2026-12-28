@@ -1,0 +1,98 @@
+<section class="kokos-stage-hand kt-archive-header {{#unless isEdit}}kt-page-view{{/unless}}">
+  {{#unless isEdit}}
+    <header class="journal-page-header {{#unless showTitle}}kt-header-title-hidden{{/unless}}">
+      {{#if showTitle}}
+        <h1>{{page.name}}</h1>
+      {{/if}}
+    </header>
+  {{/unless}}
+
+  <div class="kt-archive-toolbar">
+    <div class="kt-archive-toolbar-actions">
+      <button type="button" data-action="exportHtml">
+        <i class="fa-solid fa-file-code"></i> {{localize "KOKOS_STAGE_HAND.SceneArchive.Export.Html"}}
+      </button>
+      <button type="button" data-action="exportMarkdown">
+        <i class="fa-solid fa-file-lines"></i> {{localize "KOKOS_STAGE_HAND.SceneArchive.Export.Markdown"}}
+      </button>
+    </div>
+    {{#if isGM}}
+      <label class="kt-inline-check kt-export-option">
+        <input type="checkbox" data-export-whispers {{#if includeWhispersInExport}}checked{{/if}}>
+        <span>{{localize "KOKOS_STAGE_HAND.SceneArchive.Export.IncludeWhispers"}}</span>
+      </label>
+    {{/if}}
+  </div>
+
+  <dl class="kt-meta-grid">
+    <div>
+      <dt>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.StartedAt"}}</dt>
+      <dd>{{startedAtLabel}}</dd>
+    </div>
+    <div>
+      <dt>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.EndedAt"}}</dt>
+      <dd>{{endedAtLabel}}</dd>
+    </div>
+    <div>
+      <dt>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Duration"}}</dt>
+      <dd>{{durationLabel}}</dd>
+    </div>
+    {{#unless isSessionArchive}}
+      <div>
+        <dt>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.SourceNode"}}</dt>
+        <dd>{{{sourceLinkHtml}}}</dd>
+      </div>
+      <div>
+        <dt>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.ParentNode"}}</dt>
+        <dd>{{{parentLinkHtml}}}</dd>
+      </div>
+    {{/unless}}
+    <div>
+      <dt>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Messages"}}</dt>
+      <dd>{{messageCount}}</dd>
+    </div>
+  </dl>
+
+  <section class="kt-attendance-section">
+    <h3>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Attendance"}}</h3>
+    {{#if attendees.length}}
+      <table class="kt-attendance-table">
+        <thead>
+          <tr>
+            <th>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.User"}}</th>
+            <th>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Character"}}</th>
+            <th>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.ActiveTime"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each attendees}}
+            <tr>
+              <td>
+                {{name}}
+                {{#if isGM}}<span class="kt-badge kt-badge-gm">GM</span>{{/if}}
+              </td>
+              <td>{{#if characterName}}{{characterName}}{{else}}—{{/if}}</td>
+              <td>{{formattedActiveTime}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{else}}
+      <p class="kt-empty">No attendance records.</p>
+    {{/if}}
+  </section>
+
+  {{#if linkedArchives.length}}
+    <section class="kt-linked-archives">
+      <h3>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.LinkedStageArchives"}}</h3>
+      <ul class="kt-linked-archives-list">
+        {{#each linkedArchives}}
+          <li>
+            <a data-action="openLinkedArchive" data-uuid="{{uuid}}" role="button" tabindex="0">{{label}}</a>
+            <span class="kt-muted">({{startedAtLabel}} – {{endedAtLabel}})</span>
+          </li>
+        {{/each}}
+      </ul>
+    </section>
+  {{/if}}
+</section>

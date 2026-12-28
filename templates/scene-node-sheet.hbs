@@ -1,0 +1,296 @@
+<section class="kokos-stage-hand kt-node-sheet {{#if isView}}kt-page-view{{/if}}">
+  {{#if isEdit}}
+    <div class="kt-form-grid">
+      <div class="form-group kt-node-type-group">
+        <label>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.NodeType"}}</label>
+        <div class="form-fields">
+          <select name="system.nodeType">
+            {{#each nodeTypes}}
+              <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <p class="hint kt-node-type-hint" data-node-type-hint>{{nodeTypeHint}}</p>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.ParentNode"}}</label>
+        <div class="form-fields">
+          <select name="system.parentNodeId">
+            <option value="">{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.NoParent"}}</option>
+            {{#each parentCandidates}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>[{{nodeTypeLabel}}] {{name}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Scene"}}</label>
+        <div class="form-fields">
+          <select name="system.sceneUuid" data-inherited-scene-uuid="{{inheritedSceneUuid}}">
+            <option value="">{{sceneNoneLabel}}</option>
+            {{#each sceneOptions}}
+              <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Playlist"}}</label>
+        <div class="form-fields kt-playlist-controls">
+          <select
+            name="system.playlistUuid"
+            data-inherited-playlist-uuid="{{inheritedPlaylistUuid}}"
+            data-inherited-playback-mode="{{inheritedPlaybackMode}}"
+            data-inherited-auto-start="{{inheritedAutoStart}}"
+          >
+            <option value="">{{playlistNoneLabel}}</option>
+            {{#if customPlaylistOption}}
+              <option value="{{customPlaylistOption.uuid}}" selected>{{customPlaylistOption.name}}</option>
+            {{/if}}
+            {{#each playlistGroups}}
+              <optgroup label="{{name}}">
+                <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} (Entire Playlist)</option>
+                {{#each sounds}}
+                  <option value="{{uuid}}" {{#if selected}}selected{{/if}}>↳ {{name}}</option>
+                {{/each}}
+              </optgroup>
+            {{/each}}
+          </select>
+          <select
+            name="system.playlistPlaybackMode"
+            aria-label="{{localize 'KOKOS_STAGE_HAND.SceneNode.Audio.PlaybackMode'}}"
+            {{#if playlistSettingsInherited}}disabled{{/if}}
+          >
+            {{#each playbackModeOptions}}
+              <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+          <label class="kt-inline-check kt-audio-autostart">
+            <input
+              type="checkbox"
+              name="system.playlistAutoStart"
+              {{#if effectivePlaylistAutoStart}}checked{{/if}}
+              {{#if playlistSettingsInherited}}disabled{{/if}}
+            >
+            <span>{{localize "KOKOS_STAGE_HAND.SceneNode.Audio.StartAtLoad"}}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.SpawnRegion"}}</label>
+        <div class="form-fields">
+          <select name="system.spawnRegionUuid" data-inherited-region-label="{{rawInheritedRegionLabel}}">
+            <option value="">{{regionNoneLabel}}</option>
+            {{#each regionOptions}}
+              <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" data-auto-start-combat-group {{#if isAct}}hidden{{/if}}>
+        <label>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.AutoStartCombat"}}</label>
+        <div class="form-fields">
+          <input type="checkbox" name="system.autoStartCombat" {{#if system.autoStartCombat}}checked{{/if}}>
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="kt-section" {{#if isGM}}data-handouts-dropzone{{/if}}>
+      <legend>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Handouts"}}</legend>
+      {{#if isGM}}
+        <p class="hint">Select a Journal Page or JournalEntry below, or drag and drop one here.</p>
+        <div class="kt-handout-picker">
+          <select name="handoutPicker">
+            <option value="">— Select Journal Page or Entry —</option>
+            {{#each handoutGroups}}
+              <optgroup label="{{name}}">
+                <option value="{{uuid}}">{{name}} (Entire Journal)</option>
+                {{#each pages}}
+                  <option value="{{uuid}}">↳ {{name}}</option>
+                {{/each}}
+              </optgroup>
+            {{/each}}
+          </select>
+          <button type="button" data-action="addHandout">
+            <i class="fa-solid fa-plus"></i> Add
+          </button>
+        </div>
+      {{/if}}
+      {{#if handouts.length}}
+        <ul class="kt-chip-list">
+          {{#each handouts}}
+            <li class="kt-chip {{#if missing}}is-missing{{/if}}">
+              <span>{{name}}</span>
+              {{#if ../isGM}}
+                <button type="button" class="kt-icon-btn" data-action="removeHandout" data-index="{{index}}" title="Remove handout">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              {{/if}}
+            </li>
+          {{/each}}
+        </ul>
+      {{else}}
+        <p class="kt-empty">No handouts linked.</p>
+      {{/if}}
+    </fieldset>
+
+    {{#if isGM}}
+      <fieldset class="kt-section">
+        <legend>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Notes"}}</legend>
+        <prose-mirror name="system.notes" value="{{system.notes}}" toggled>{{{enrichedNotes}}}</prose-mirror>
+      </fieldset>
+    {{/if}}
+
+    {{#if archives.length}}
+      <fieldset class="kt-section">
+        <legend>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Archives"}}</legend>
+        <ul class="kt-archive-list">
+          {{#each archives}}
+            <li class="kt-archive-row">
+              <div class="kt-archive-meta">
+                <strong>{{name}}</strong>
+                <span class="kt-muted">{{startedAtLabel}} · {{duration}} · {{messageCount}} msg</span>
+              </div>
+              <button type="button" data-action="openArchive" data-archive-ref="{{ref}}" data-archive-id="{{id}}">
+                <i class="fa-solid fa-scroll"></i> Open
+              </button>
+            </li>
+          {{/each}}
+        </ul>
+      </fieldset>
+    {{/if}}
+  {{else}}
+    <header class="journal-page-header {{#unless showTitle}}kt-header-title-hidden{{/unless}}">
+      {{#if showTitle}}
+        <h1>{{page.name}}</h1>
+      {{/if}}
+    </header>
+
+    <header class="kt-view-header">
+      <div class="kt-view-header-badges">
+        <span class="kt-badge kt-badge-type">{{nodeTypeLabel}}</span>
+        {{#if system.isActive}}
+          <span class="kt-badge kt-badge-active">{{localize "KOKOS_STAGE_HAND.Runner.ActiveBadge"}}</span>
+        {{/if}}
+      </div>
+      {{#if isGM}}
+        <button type="button" data-action="addChildScene">
+          <i class="fa-solid fa-plus"></i> {{localize "KOKOS_STAGE_HAND.Runner.AddChildStage"}}
+        </button>
+      {{/if}}
+    </header>
+
+    <dl class="kt-meta-grid">
+      <div>
+        <dt>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.ParentNode"}}</dt>
+        <dd>
+          {{#if parentNode}}
+            <a data-action="openLinkedDocument" data-uuid="{{parentNode.uuid}}" role="button" tabindex="0">{{parentNode.name}}</a>
+          {{else}}
+            {{localize "KOKOS_STAGE_HAND.SceneNode.Fields.NoParent"}}
+          {{/if}}
+        </dd>
+      </div>
+      <div>
+        <dt>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Scene"}}</dt>
+        <dd>
+          {{#if boundScene}}
+            {{#if isGM}}
+              <a data-action="openLinkedDocument" data-uuid="{{boundScene.uuid}}" role="button" tabindex="0">{{boundScene.name}}</a>
+            {{else}}
+              <span>{{boundScene.name}}</span>
+            {{/if}}
+            {{#if boundScene.inheritedFrom}}
+              <span class="kt-inherited-tag">({{localize "KOKOS_STAGE_HAND.SceneNode.InheritedFrom"}} {{boundScene.inheritedFrom}})</span>
+            {{/if}}
+          {{else}}
+            —
+          {{/if}}
+        </dd>
+      </div>
+      <div>
+        <dt>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Playlist"}}</dt>
+        <dd>
+          {{#if boundPlaylist}}
+            {{boundPlaylist.name}}
+            <span class="kt-inherited-tag">({{boundPlaylist.playbackModeLabel}} · {{boundPlaylist.autoStartLabel}})</span>
+            {{#if boundPlaylist.inheritedFrom}}
+              <span class="kt-inherited-tag">({{localize "KOKOS_STAGE_HAND.SceneNode.InheritedFrom"}} {{boundPlaylist.inheritedFrom}})</span>
+            {{/if}}
+          {{else}}
+            —
+          {{/if}}
+        </dd>
+      </div>
+      <div>
+        <dt>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.SpawnRegion"}}</dt>
+        <dd>
+          {{#if boundRegion}}
+            {{boundRegion.name}}
+            {{#if boundRegion.inheritedFrom}}
+              <span class="kt-inherited-tag">({{localize "KOKOS_STAGE_HAND.SceneNode.InheritedFrom"}} {{boundRegion.inheritedFrom}})</span>
+            {{/if}}
+          {{else}}
+            —
+          {{/if}}
+        </dd>
+      </div>
+      {{#unless isAct}}
+        <div>
+          <dt>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.AutoStartCombat"}}</dt>
+          <dd>{{#if system.autoStartCombat}}Yes{{else}}No{{/if}}</dd>
+        </div>
+      {{/unless}}
+    </dl>
+
+    {{#if handouts.length}}
+      <section class="kt-section">
+        <h3>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Handouts"}}</h3>
+        <ul class="kt-chip-list">
+          {{#each handouts}}
+            <li class="kt-chip {{#if missing}}is-missing{{/if}}">
+              {{#unless missing}}
+                <a data-action="openLinkedDocument" data-uuid="{{uuid}}" role="button" tabindex="0">{{name}}</a>
+              {{else}}
+                <span>{{name}}</span>
+              {{/unless}}
+            </li>
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+
+    {{#if isGM}}
+      {{#if enrichedNotes}}
+        <section class="kt-section kt-gm-notes">
+          <h3>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Notes"}}</h3>
+          <div class="kt-notes-body">{{{enrichedNotes}}}</div>
+        </section>
+      {{/if}}
+    {{/if}}
+
+    {{#if archives.length}}
+      <section class="kt-section">
+        <h3>{{localize "KOKOS_STAGE_HAND.SceneNode.Fields.Archives"}}</h3>
+        <ul class="kt-archive-list">
+          {{#each archives}}
+            <li class="kt-archive-row">
+              <div class="kt-archive-meta">
+                <strong>{{name}}</strong>
+                <span class="kt-muted">{{startedAtLabel}} · {{duration}} · {{messageCount}} msg</span>
+              </div>
+              <button type="button" data-action="openArchive" data-archive-ref="{{ref}}" data-archive-id="{{id}}">
+                <i class="fa-solid fa-scroll"></i> Open
+              </button>
+            </li>
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+  {{/if}}
+</section>

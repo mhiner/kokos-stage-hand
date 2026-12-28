@@ -1,0 +1,16 @@
+<section class="kokos-stage-hand kt-archive-log-wrapper {{#unless isEdit}}kt-page-view{{/unless}}">
+  {{#if hasTimeline}}
+    <div class="kt-archive-columns-header">
+      <h3>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Messages"}}</h3>
+      <h3>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Timeline"}}</h3>
+    </div>
+    <div class="kt-archive-grid" data-archive-grid></div>
+  {{else}}
+    <h3>{{localize "KOKOS_STAGE_HAND.SceneArchive.Header.Messages"}}</h3>
+    <ol class="chat-log kokos-stage-hand-archive-log">
+      {{#unless hasMessages}}
+        <li class="kt-empty">{{localize "KOKOS_STAGE_HAND.SceneArchive.EmptyLog"}}</li>
+      {{/unless}}
+    </ol>
+  {{/if}}
+</section>

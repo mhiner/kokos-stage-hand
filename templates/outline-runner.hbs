@@ -1,0 +1,224 @@
+<div class="kokos-stage-hand kt-runner">
+  <header class="kt-runner-header">
+    <div class="kt-runner-journal-bar">
+      <select data-journal-select aria-label="{{localize 'KOKOS_STAGE_HAND.Runner.JournalSelect'}}">
+        {{#if journals.length}}
+          {{#each journals}}
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>
+              {{name}}{{#if hasNodes}} ({{nodeCount}}){{/if}}
+            </option>
+          {{/each}}
+        {{else}}
+          <option value="">— No Journals —</option>
+        {{/if}}
+      </select>
+      <button
+        type="button"
+        class="{{#if showNotesPane}}is-expanded{{/if}}"
+        data-action="toggleNotesPane"
+        title="{{localize 'KOKOS_STAGE_HAND.Runner.ToggleNotes'}}"
+      >
+        <i class="fa-solid fa-note-sticky"></i>
+      </button>
+    </div>
+
+    {{#if showSessionBar}}
+      <div class="kt-session-bar {{#if activeSession}}is-active{{/if}}">
+        {{#if activeSession}}
+          <div class="kt-session-bar-info">
+            <span class="kt-badge kt-badge-session">{{localize "KOKOS_STAGE_HAND.Runner.SessionActive"}}</span>
+            <span class="kt-muted">{{activeSession.startedAtLabel}}</span>
+          </div>
+          <button type="button" class="kt-btn-danger" data-action="endSession">
+            <i class="fa-solid fa-stop"></i> {{localize "KOKOS_STAGE_HAND.Runner.EndSession"}}
+          </button>
+        {{else}}
+          <button type="button" class="kt-btn-launch kt-session-start-btn" data-action="startSession">
+            <i class="fa-solid fa-clapperboard"></i> {{localize "KOKOS_STAGE_HAND.Runner.StartSession"}}
+          </button>
+        {{/if}}
+      </div>
+    {{/if}}
+
+    {{#if globalActive}}
+      <div class="kt-active-banner">
+        <div class="kt-active-banner-info">
+          <span class="kt-badge kt-badge-active">{{localize "KOKOS_STAGE_HAND.Runner.ActiveBadge"}}</span>
+          <strong>{{globalActive.name}}</strong>
+          {{#unless globalActive.sameJournal}}
+            <span class="kt-muted">({{globalActive.journalName}})</span>
+          {{/unless}}
+        </div>
+        <button type="button" class="kt-btn-danger" data-action="endGlobalActive">
+          <i class="fa-solid fa-stop"></i> {{localize "KOKOS_STAGE_HAND.Runner.EndStage"}}
+        </button>
+      </div>
+    {{/if}}
+  </header>
+
+  <section class="kt-runner-tree">
+    {{#if hasRows}}
+      <ul class="kt-tree-list">
+        {{#each rows}}
+          <li
+            class="kt-tree-row {{#if isAct}}is-act{{/if}} {{#if isActive}}is-active{{/if}} {{#if isFocused}}is-focused{{/if}}"
+            data-node-id="{{id}}"
+          >
+            <div class="kt-tree-row-bar">
+              <span class="kt-row-launch-slot">
+                {{#if isActive}}
+                  <button
+                    type="button"
+                    class="kt-btn-danger"
+                    data-action="endScene"
+                    data-node-id="{{id}}"
+                    title="{{localize 'KOKOS_STAGE_HAND.Runner.EndStage'}}"
+                  >
+                    <i class="fa-solid fa-stop"></i>
+                  </button>
+                {{else if canLaunch}}
+                  <button
+                    type="button"
+                    class="kt-btn-launch"
+                    data-action="launchNode"
+                    data-node-id="{{id}}"
+                    title="{{launchTitle}}"
+                  >
+                    <i class="fa-solid fa-play"></i>
+                  </button>
+                {{else}}
+                  <span class="kt-launch-spacer" aria-hidden="true"></span>
+                {{/if}}
+              </span>
+
+              <div class="kt-tree-row-main" style="padding-left: {{indentPx}}px;">
+                {{#if hasChildren}}
+                  <button
+                    type="button"
+                    class="kt-icon-btn kt-collapse-btn"
+                    data-action="toggleCollapse"
+                    data-node-id="{{id}}"
+                    title="Toggle children"
+                  >
+                    <i class="fa-solid {{#if isCollapsed}}fa-chevron-right{{else}}fa-chevron-down{{/if}}"></i>
+                  </button>
+                {{else}}
+                  <span class="kt-collapse-spacer" aria-hidden="true"></span>
+                {{/if}}
+
+                <button
+                  type="button"
+                  class="kt-node-label"
+                  data-action="focusNode"
+                  data-node-id="{{id}}"
+                >
+                  <i class="fa-solid {{#if isAct}}fa-masks-theater{{else}}fa-clapperboard{{/if}} kt-node-icon"></i>
+                  <span class="kt-node-name">{{name}}</span>
+                  {{#if isActive}}
+                    <span class="kt-badge kt-badge-active">{{localize "KOKOS_STAGE_HAND.Runner.ActiveBadge"}}</span>
+                  {{/if}}
+                </button>
+
+                <span class="kt-node-indicators">
+                  {{#if hasScene}}
+                    <button
+                      type="button"
+                      class="kt-indicator-btn {{#if sceneInherited}}is-inherited{{/if}}"
+                      data-action="viewBoundScene"
+                      data-node-id="{{id}}"
+                      title="{{sceneTitle}}"
+                    >
+                      <i class="fa-solid fa-map"></i>
+                    </button>
+                  {{/if}}
+                  {{#if hasPlaylist}}
+                    <button
+                      type="button"
+                      class="kt-indicator-btn {{#if isAudioPlaying}}is-playing{{/if}} {{#if playlistInherited}}is-inherited{{/if}}"
+                      data-action="toggleBoundAudio"
+                      data-node-id="{{id}}"
+                      title="{{audioTitle}}"
+                    >
+                      <i class="fa-solid {{#if isAudioPlaying}}fa-pause{{else}}fa-music{{/if}}"></i>
+                    </button>
+                  {{/if}}
+                  {{#if autoStartCombat}}<i class="fa-solid fa-swords" title="Auto-Start Combat"></i>{{/if}}
+                  {{#if archiveCount}}
+                    <button
+                      type="button"
+                      class="kt-indicator-btn kt-archive-pill"
+                      data-action="openFirstArchive"
+                      data-node-id="{{id}}"
+                      title="Open First Archive"
+                    >
+                      {{archiveCount}}
+                    </button>
+                  {{/if}}
+                </span>
+              </div>
+
+              <div class="kt-tree-row-actions">
+                <button
+                  type="button"
+                  data-action="openPage"
+                  data-node-id="{{id}}"
+                  title="{{localize 'KOKOS_STAGE_HAND.Runner.OpenPage'}}"
+                >
+                  <i class="fa-solid fa-file-lines"></i>
+                </button>
+
+                {{#if hasHandouts}}
+                  <button
+                    type="button"
+                    class="{{#if showHandoutsList}}is-expanded{{/if}}"
+                    data-action="openHandouts"
+                    data-node-id="{{id}}"
+                    title="{{#if hasMultipleHandouts}}Toggle Handouts{{else}}{{localize 'KOKOS_STAGE_HAND.Runner.OpenHandouts'}}{{/if}}"
+                  >
+                    <i class="fa-solid fa-book-open"></i>
+                  </button>
+                {{/if}}
+
+                {{#if hasNotes}}
+                  <button
+                    type="button"
+                    class="{{#if isShowingNotes}}is-expanded{{/if}}"
+                    data-action="showNodeNotes"
+                    data-node-id="{{id}}"
+                    title="{{localize 'KOKOS_STAGE_HAND.SceneNode.Fields.Notes'}}"
+                  >
+                    <i class="fa-solid fa-note-sticky"></i>
+                  </button>
+                {{/if}}
+              </div>
+            </div>
+
+            {{#if showHandoutsList}}
+              <div class="kt-row-handouts" style="padding-left: calc(3.55rem + {{indentPx}}px);">
+                <ul class="kt-chip-list">
+                  {{#each handouts}}
+                    <li class="kt-chip {{#if missing}}is-missing{{/if}}">
+                      {{#unless missing}}
+                        <a data-action="openHandout" data-uuid="{{uuid}}" role="button" tabindex="0">{{name}}</a>
+                      {{else}}
+                        <span>{{name}}</span>
+                      {{/unless}}
+                    </li>
+                  {{/each}}
+                </ul>
+              </div>
+            {{/if}}
+          </li>
+        {{/each}}
+      </ul>
+    {{else if hasJournal}}
+      <p class="kt-empty kt-runner-empty">
+        No Acts or Stages in <strong>{{selectedJournalName}}</strong> yet. Add a Scene Node page in this Journal to build your outline.
+      </p>
+    {{else}}
+      <p class="kt-empty kt-runner-empty">
+        Create a JournalEntry in Foundry's Journal sidebar to get started.
+      </p>
+    {{/if}}
+  </section>
+</div>

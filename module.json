@@ -1,0 +1,36 @@
+{
+  "id": "kokos-stage-hand",
+  "title": "Koko's Stage Hand",
+  "description": "A Foundry VTT v13+ Session Director (Acts & Stages) backed by custom Journal subtypes with live attendance tracking, scene archiving, and HTML/Markdown export.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Kokopelli"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/kokos-stage-hand.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "JournalEntryPage": {
+      "sceneNode": {
+        "htmlFields": ["notes"]
+      },
+      "sceneArchive": {}
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<aside class="kokos-stage-hand kt-notes-pane {{#if notesPane.isStacked}}is-stacked{{/if}}" {{#unless showNotesPane}}hidden{{/unless}}>
+  {{#if showNotesPane}}
+    {{#if notesPane}}
+      {{#each notesPane.sections}}
+        <section class="kt-notes-section {{sectionClass}} {{#if isCollapsed}}is-collapsed{{/if}}">
+          <header class="kt-notes-pane-header">
+            <div class="kt-notes-pane-title">
+              <i class="fa-solid {{icon}}"></i>
+              <strong>{{name}}</strong>
+              {{#if isActive}}
+                <span class="kt-badge kt-badge-active">{{localize "KOKOS_STAGE_HAND.Runner.ActiveBadge"}}</span>
+              {{/if}}
+            </div>
+            <div class="kt-notes-pane-actions">
+              {{#if isEditing}}
+                <button
+                  type="button"
+                  class="kt-btn-launch"
+                  data-action="saveInlineNotes"
+                  data-node-id="{{id}}"
+                  title="{{localize 'KOKOS_STAGE_HAND.Runner.SaveNotes'}}"
+                >
+                  <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+                <button
+                  type="button"
+                  data-action="cancelInlineNotes"
+                  title="{{localize 'KOKOS_STAGE_HAND.Runner.CancelNotes'}}"
+                >
+                  <i class="fa-solid fa-ban"></i>
+                </button>
+              {{else}}
+                <button
+                  type="button"
+                  data-action="editFocusedNotes"
+                  data-node-id="{{id}}"
+                  title="{{localize 'KOKOS_STAGE_HAND.Runner.EditNotes'}}"
+                >
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                {{#if showActCollapseToggle}}
+                  <button
+                    type="button"
+                    class="{{#if isCollapsed}}is-collapsed{{/if}}"
+                    data-action="toggleActNotesCollapse"
+                    title="{{#if isCollapsed}}{{localize 'KOKOS_STAGE_HAND.Runner.ShowActNotes'}}{{else}}{{localize 'KOKOS_STAGE_HAND.Runner.HideActNotes'}}{{/if}}"
+                  >
+                    <i class="fa-solid {{#if isCollapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i>
+                  </button>
+                {{/if}}
+                {{#if showCloseButton}}
+                  <button
+                    type="button"
+                    data-action="toggleNotesPane"
+                    title="{{localize 'KOKOS_STAGE_HAND.Runner.ToggleNotes'}}"
+                  >
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                {{/if}}
+              {{/if}}
+            </div>
+          </header>
+
+          {{#unless isCollapsed}}
+            <div class="kt-notes-pane-body {{#if isEditing}}is-editing{{/if}}">
+              {{#if isEditing}}
+                <prose-mirror name="inlineNotes" value="{{rawNotes}}" compact></prose-mirror>
+              {{else if hasNotes}}
+                {{{enrichedHtml}}}
+              {{else}}
+                <p class="kt-empty">{{localize "KOKOS_STAGE_HAND.Runner.NoNotes"}}</p>
+              {{/if}}
+            </div>
+
+            {{#if isEditing}}
+              <footer class="kt-notes-pane-footer">
+                <button type="button" class="kt-btn-launch" data-action="saveInlineNotes" data-node-id="{{id}}">
+                  <i class="fa-solid fa-floppy-disk"></i> {{localize "KOKOS_STAGE_HAND.Runner.SaveNotes"}}
+                </button>
+                <button type="button" data-action="cancelInlineNotes">
+                  <i class="fa-solid fa-ban"></i> {{localize "KOKOS_STAGE_HAND.Runner.CancelNotes"}}
+                </button>
+              </footer>
+            {{/if}}
+          {{/unless}}
+        </section>
+      {{/each}}
+    {{else}}
+      <div class="kt-notes-pane-body">
+        <p class="kt-empty">{{localize "KOKOS_STAGE_HAND.Runner.NoNotes"}}</p>
+      </div>
+    {{/if}}
+  {{/if}}
+</aside>

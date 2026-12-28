@@ -1,0 +1,139 @@
+{
+  "TYPES": {
+    "JournalEntryPage": {
+      "kokos-stage-hand": {
+        "sceneNode": "Scene Node",
+        "sceneArchive": "Scene Archive"
+      }
+    }
+  },
+  "KOKOS_STAGE_HAND": {
+    "Settings": {
+      "ActiveJournalId": {
+        "Name": "Active Director Journal",
+        "Hint": "Remembers the last JournalEntry opened in the Stage Runner."
+      },
+      "EnableArchiving": {
+        "Name": "Create Scene Archives",
+        "Hint": "When enabled, active sessions are archived into the configured archive compendium (and separate per-Stage archives are created if enabled below)."
+      },
+      "ArchiveCompendiumName": {
+        "Name": "Archive Compendium Name",
+        "Hint": "Name of the JournalEntry compendium pack where Scene Archives are saved (created automatically if it does not exist)."
+      },
+      "CreateSeparateStageArchives": {
+        "Name": "Create Separate Stage Archives",
+        "Hint": "In addition to the Session archive, also save an individual Scene Archive page for each completed Stage."
+      },
+      "AutoStartSessionOnPlayer": {
+        "Name": "Auto-Start Session When Players Join",
+        "Hint": "Automatically start a Session as soon as the GM and at least one player are connected (otherwise use the Start Session button in the Stage Runner)."
+      }
+    },
+    "Keybindings": {
+      "OpenRunner": {
+        "Name": "Open Stage Runner",
+        "Hint": "Opens or focuses the Koko's Stage Hand Stage Runner window (GM only)."
+      }
+    },
+    "NodeType": {
+      "Act": "Act",
+      "Stage": "Stage"
+    },
+    "SceneNode": {
+      "Label": "Scene Node",
+      "InheritedFrom": "from",
+      "NodeTypeHint": {
+        "Act": "* An Act is a segment of the plot that shares a purpose.  An Act cannot be launched directly, it is used to provide default values for child Stages. Foundry scene, music, and spawn region will be inherited from the parent Act if absent from the Stage",
+        "Stage": "* A Stage is a location in which events occur.  It can be a top level event or nested in an Act. Originally called a Scene but changed to Stage to avoid confusion with the Foundry scene."
+      },
+      "Audio": {
+        "PlaybackMode": "Playback Style",
+        "PlayOnce": "Play Once",
+        "ContinualLoop": "Continual Loop",
+        "StartAtLoad": "Start at load",
+        "ManualStart": "Manual"
+      },
+      "Fields": {
+        "NodeType": "Node Type",
+        "ParentNode": "Parent Node",
+        "NoParent": "— Root Level —",
+        "Scene": "Bound Scene",
+        "Playlist": "Bound Playlist / Sound",
+        "Handouts": "Player Handouts",
+        "Notes": "GM Notes",
+        "SpawnRegion": "Spawn Region",
+        "AutoStartCombat": "Auto-Start Combat",
+        "Archives": "Scene Archives"
+      }
+    },
+    "SceneArchive": {
+      "Label": "Scene Archive",
+      "ImmutableWarning": "Scene Archive snapshots are immutable and cannot be modified after creation.",
+      "Header": {
+        "StartedAt": "Started",
+        "EndedAt": "Ended",
+        "Duration": "Duration",
+        "SourceNode": "Source Node",
+        "ParentNode": "Parent Node",
+        "Attendance": "Attendance",
+        "User": "User",
+        "Character": "Character",
+        "ActiveTime": "Active Time",
+        "Messages": "Chat Log",
+        "Timeline": "Timeline",
+        "LinkedStageArchives": "Linked Stage Archives"
+      },
+      "Export": {
+        "Html": "Export HTML",
+        "Markdown": "Export Markdown",
+        "IncludeWhispers": "Include whispers, blind rolls & hidden turns"
+      },
+      "EmptyLog": "No chat messages were recorded during this stage run."
+    },
+    "Runner": {
+      "Title": "Koko's Stage Hand — Stage Runner",
+      "OpenTool": "Open Koko's Stage Hand",
+      "JournalSelect": "Director Journal",
+      "AddChildStage": "Add Child Stage",
+      "LaunchNode": "Launch Node",
+      "LaunchFirstChild": "Launch",
+      "EndStage": "End Stage",
+      "OpenPage": "Open Page",
+      "OpenHandouts": "Open Handouts",
+      "ToggleNotes": "Toggle GM Notes Pane",
+      "HideActNotes": "Hide Act GM Notes",
+      "ShowActNotes": "Show Act GM Notes",
+      "EditNotes": "Edit Notes",
+      "SaveNotes": "Save Notes",
+      "CancelNotes": "Cancel",
+      "NoNotes": "No GM notes for this node yet.",
+      "ActiveBadge": "Active",
+      "StartSession": "Start Session",
+      "EndSession": "End Session",
+      "SessionActive": "Session Active"
+    },
+    "Dialogs": {
+      "EndStageTitle": "End Stage",
+      "EndSessionTitle": "End Session",
+      "SwitchActiveTitle": "Active Stage In Progress",
+      "UnsavedNotesTitle": "Unsaved GM Notes",
+      "UnsavedNotesPrompt": "You have unsaved changes to GM Notes. Discard them?",
+      "RecoveryTitle": "Recover Active Stage Run",
+      "SessionRecoveryTitle": "Active Session Found",
+      "ContinueSession": "Continue Session",
+      "EndAndStartNewSession": "End Previous & Start New",
+      "EndSessionOnly": "End Previous",
+      "Resume": "Resume Run",
+      "Finalize": "Finalize & Archive"
+    },
+    "Notifications": {
+      "GMOnly": "Only a Gamemaster can perform this Koko's Stage Hand action.",
+      "SceneMissing": "Bound Scene could not be found; skipping scene activation.",
+      "PlaylistMissing": "Bound Playlist or Sound could not be found; skipping audio.",
+      "RegionMissing": "Bound Spawn Region could not be found on the target Scene.",
+      "ActHasNoStages": "This Act has no child Stages to activate.",
+      "ActiveStageToAct": "End the active stage before converting this node to an Act."
+    }
+  }
+}
