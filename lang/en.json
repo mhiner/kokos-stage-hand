@@ -58,8 +58,8 @@
         "NodeType": "Node Type",
         "ParentNode": "Parent Node",
         "NoParent": "— Root Level —",
-        "Scene": "Bound Scene",
-        "Playlist": "Bound Playlist / Sound",
+        "Scene": "Scene",
+        "Playlist": "Playlist/Track",
         "Handouts": "Player Handouts",
         "Notes": "GM Notes",
         "SpawnRegion": "Spawn Region",
@@ -129,9 +129,9 @@
     },
     "Notifications": {
       "GMOnly": "Only a Gamemaster can perform this Koko's Stage Hand action.",
-      "SceneMissing": "Bound Scene could not be found; skipping scene activation.",
-      "PlaylistMissing": "Bound Playlist or Sound could not be found; skipping audio.",
-      "RegionMissing": "Bound Spawn Region could not be found on the target Scene.",
+      "SceneMissing": "Scene could not be found; skipping scene activation.",
+      "PlaylistMissing": "Playlist or Track could not be found; skipping audio.",
+      "RegionMissing": "Spawn Region could not be found on the target Scene.",
       "ActHasNoStages": "This Act has no child Stages to activate.",
       "ActiveStageToAct": "End the active stage before converting this node to an Act."
     }

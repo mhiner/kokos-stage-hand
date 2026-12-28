@@ -274,9 +274,9 @@ export class OutlineRunnerApp extends HandlebarsApplicationMixin(ApplicationV2) 
           const isAudioPlaying = Boolean(audioDoc?.playing);
 
           const sceneTitle = node.sceneInherited
-            ? `Open Bound Scene (from ${node.sceneInheritedFrom})`
-            : "Open Bound Scene";
-          const audioBaseTitle = isAudioPlaying ? "Pause Bound Audio" : "Play Bound Audio";
+            ? `Open Scene (from ${node.sceneInheritedFrom})`
+            : "Open Scene";
+          const audioBaseTitle = isAudioPlaying ? "Pause Audio" : "Play Audio";
           const audioTitle = node.playlistInherited
             ? `${audioBaseTitle} (from ${node.playlistInheritedFrom})`
             : audioBaseTitle;

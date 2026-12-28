@@ -9,7 +9,7 @@ In theater, a **stage hand** works quietly behind the curtain—setting up, oper
 ## Features
 
 ### Acts & Stages (Built on Standard Journals)
-- **Acts** organize segments of your plot that share a purpose. An Act cannot be launched directly; instead, it supplies default values (**Bound Scene**, **Bound Playlist / Sound** + playback settings, and **Spawn Region**) inherited by any child Stage that leaves those fields blank. Launching an Act automatically starts its first child Stage.
+- **Acts** organize segments of your plot that share a purpose. An Act cannot be launched directly; instead, it supplies default values (**Scene**, **Playlist/Track** + playback settings, and **Spawn Region**) inherited by any child Stage that leaves those fields blank. Launching an Act automatically starts its first child Stage.
 - **Stages** are the playable locations or encounters where events unfold—either nested under an Act or placed directly at the root level. (Originally named *Scenes*, renamed to *Stages* to avoid confusion with Foundry's `Scene`.)
 - **Journal Based:** Every Act and Stage is a standard templated `JournalEntryPage`  inside a regular `JournalEntry`, making entire sessions or campaigns portable through standard Foundry Compendiums.
 
@@ -22,7 +22,7 @@ In theater, a **stage hand** works quietly behind the curtain—setting up, oper
   - The **Open Koko's Stage Hand** header button on any world `JournalEntry`
   - The configurable keybinding (**`Alt/Option + Shift + T`** by default)
 - **Start / End Session Bar:** When archiving is enabled, the Stage Runner header displays a **Start Session** / **End Session** control. Starting a session creates a `Session <start> (In Progress)` journal in your archive compendium and begins recording chat, attendance, and timeline events (including between-stage activity); ending the session ends any active Stage and finalizes the journal to `Session <start> - <end>`. Launching a Stage without an active session automatically starts one, and an optional setting can auto-start a session as soon as the GM and at least one player are present. Since the logging occurs on the GM session, the GM must be present for a session to be recorded.
-- **One-Click Stage Transitions:** Launch or end Stages directly from the outline tree, preview bound Foundry scenes, toggle the bound audio, and view past archives.
+- **One-Click Stage Transitions:** Launch or end Stages directly from the outline tree, preview Foundry scenes, toggle audio, and view past archives.
 - **Player Handouts:** Present a linked handout through Foundry's native **Show Players** dialog; once shared with players, the handout automatically opens in read mode for the GM as well.
 - **Inline GM Notes Split Pane:** GM notes give the GM private notes they can refer to for a whole act or specific stage.  If a stage has a parent act, both sets of notes are visible in the GM Notes Pane.
 
@@ -33,7 +33,7 @@ In theater, a **stage hand** works quietly behind the curtain—setting up, oper
 - **Launch a Stage:**
   - Activates the configured Foundry `Scene`.
   - Places tokens for connected non-GM players who don't yet have a token on the scene inside a configured Foundry `Region` without stacking tokens on the same grid space (existing tokens remain untouched).
-  - Starts the bound `Playlist` or `Track` when **Start at load** is checked and applies the configured **Playback Style** (`Play Once` or `Continual Loop`)
+  - Starts the `Playlist` or `Track` when **Start at load** is checked and applies the configured **Playback Style** (`Play Once` or `Continual Loop`)
   - Optionally creates and starts a `Combat` encounter when **Auto-Start Combat** is enabled.
 - **End Stage:**
   - Prompts the GM, showing active combat status, message count to archive, and the next Stage.
@@ -81,7 +81,7 @@ In theater, a **stage hand** works quietly behind the curtain—setting up, oper
 
 1. **Create a Director Journal:** In Foundry's Journal sidebar, create a new `JournalEntry` (e.g., *Session 01 — The Hollow Inn*).
 2. **Add Acts and Stages:** Add new pages of type **Scene Node**:
-   - Create an **Act** page to hold shared defaults (Foundry Scene, Playlist/Sound, Spawn Region, and Act-level GM Notes).
+   - Create an **Act** page to hold shared defaults (Foundry Scene, Playlist/Track, Spawn Region, and Act-level GM Notes).
    - Add child **Stage** pages via the **Add Child Stage** button on the page view (or by setting **Parent Node** in Edit mode), overriding only the bindings unique to that beat.
 3. **Open the Stage Runner:** Press **`Alt/Option + Shift + T`**, click the **Open Koko's Stage Hand** button in the Journal window header, or click the theater-masks tool under **Notes** in Scene Controls.
 4. **Run Your Session:**
